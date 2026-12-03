@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/spacing_sm"
+    android:layout_marginStart="@dimen/spacing_sm"
+    android:layout_marginEnd="@dimen/spacing_sm"
+    app:cardCornerRadius="@dimen/radius_sm"
+    app:cardElevation="0dp"
+    app:cardBackgroundColor="@color/surface_variant"
+    app:strokeWidth="1dp"
+    app:strokeColor="@color/outline">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="@dimen/spacing_sm">
+
+        <ImageView
+            android:id="@+id/source_thumbnail"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_marginEnd="@dimen/spacing_sm"
+            android:scaleType="centerCrop"
+            android:background="@drawable/bg_image_thumbnail"
+            android:contentDescription="@null"
+            android:visibility="gone"
+            tools:visibility="visible"
+            tools:src="@drawable/ic_image_placeholder" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/source_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.MindVault.Label"
+                android:textColor="@color/on_surface"
+                android:maxLines="1"
+                android:ellipsize="end"
+                tools:text="Document: Meeting Minutes" />
+
+            <TextView
+                android:id="@+id/source_snippet"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:textAppearance="@style/TextAppearance.MindVault.BodySecondary"
+                android:maxLines="2"
+                android:ellipsize="end"
+                tools:text="...snippet..." />
+
+            <TextView
+                android:id="@+id/source_score"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:layout_gravity="end"
+                android:textAppearance="@style/TextAppearance.MindVault.Label"
+                tools:text="Score: 0.85" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

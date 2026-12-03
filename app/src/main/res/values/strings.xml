@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">MindVault</string>
+    <string name="subscription_status">Status: %1$s</string>
+</resources>

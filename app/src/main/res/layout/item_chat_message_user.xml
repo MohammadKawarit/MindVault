@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="@dimen/spacing_md"
+    android:paddingVertical="@dimen/spacing_xs"
+    android:gravity="end">
+
+    <TextView
+        android:id="@+id/message_text_user"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:maxWidth="320dp"
+        android:background="@drawable/bg_message_user"
+        android:paddingHorizontal="@dimen/spacing_md"
+        android:paddingVertical="10dp"
+        android:textColor="@color/on_primary"
+        android:textSize="@dimen/text_body"
+        android:textAppearance="@style/TextAppearance.MindVault.Body" />
+
+    <TextView
+        android:id="@+id/timestamp_text_user"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:textAppearance="@style/TextAppearance.MindVault.Label"
+        android:paddingTop="@dimen/spacing_xs"
+        android:paddingEnd="@dimen/spacing_xs"
+        android:paddingStart="@dimen/spacing_xs"
+        tools:text="10:30 AM" />
+
+    <LinearLayout
+        android:id="@+id/last_user_actions_row"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:layout_marginTop="@dimen/spacing_xs"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/edit_last_message_button"
+            style="@style/Widget.MindVault.Button.Text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="0dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingHorizontal="@dimen/spacing_sm"
+            android:text="Edit"
+            android:textAppearance="@style/TextAppearance.MindVault.Label"
+            app:iconTint="@color/primary" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/retry_last_message_button"
+            style="@style/Widget.MindVault.Button.Text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="0dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:paddingHorizontal="@dimen/spacing_sm"
+            android:text="Retry"
+            android:textAppearance="@style/TextAppearance.MindVault.Label"
+            app:iconTint="@color/primary" />
+    </LinearLayout>
+</LinearLayout>

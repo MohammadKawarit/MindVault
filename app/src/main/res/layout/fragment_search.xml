@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background"
+    tools:context=".ui.search.SearchFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/spacing_md">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_header_panel"
+            android:orientation="vertical"
+            android:padding="@dimen/spacing_md">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_badge_brand"
+                android:paddingHorizontal="@dimen/spacing_sm"
+                android:paddingVertical="@dimen/spacing_xs"
+                android:text="Private search"
+                android:textAppearance="@style/TextAppearance.MindVault.Eyebrow" />
+
+            <TextView
+                android:id="@+id/search_header_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:text="Search your life"
+                android:textAppearance="@style/TextAppearance.MindVault.Title" />
+
+            <TextView
+                android:id="@+id/search_header_subtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xs"
+                android:text="Try people, places, objects, dates, or moments like “river photos” or “messages from Sara”."
+                android:textAppearance="@style/TextAppearance.MindVault.BodySecondary" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/search_tip_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:visibility="gone"
+                app:cardCornerRadius="@dimen/radius_lg"
+                app:cardElevation="@dimen/card_elevation"
+                tools:visibility="visible">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_panel_soft"
+                    android:orientation="vertical"
+                    android:padding="@dimen/spacing_md">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_badge_brand"
+                        android:paddingHorizontal="@dimen/spacing_sm"
+                        android:paddingVertical="@dimen/spacing_xs"
+                        android:text="Guided tip"
+                        android:textAppearance="@style/TextAppearance.MindVault.Eyebrow" />
+
+                    <TextView
+                        android:id="@+id/search_tip_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_sm"
+                        android:text="Tip for your first searches"
+                        android:textAppearance="@style/TextAppearance.MindVault.Title" />
+
+                    <TextView
+                        android:id="@+id/search_tip_body"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_xs"
+                        android:text="Use plain language first. Try a person, place, object, or date, then narrow with filters if needed."
+                        android:textAppearance="@style/TextAppearance.MindVault.BodySecondary" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/dismiss_search_tip_button"
+                        style="@style/Widget.MindVault.Button.Text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/spacing_xs"
+                        android:text="Got it" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:background="@drawable/bg_search_bar"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:paddingHorizontal="@dimen/spacing_md"
+                android:paddingVertical="@dimen/spacing_xs"
+                android:minHeight="@dimen/input_height">
+
+                <SearchView
+                    android:id="@+id/search_view_fragment"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:queryHint="Search your data..."
+                    android:background="@null"
+                    android:iconifiedByDefault="false"
+                    android:inputType="text" />
+
+                <ImageButton
+                    android:id="@+id/image_query_button"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/ic_image"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Search with image" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/image_query_preview"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:visibility="gone"
+            android:scaleType="centerCrop"
+            android:background="@drawable/bg_card_section"
+            android:contentDescription="Selected image"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/image_query_status_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/spacing_xs"
+            android:text="Visual search is active."
+            android:textAppearance="@style/TextAppearance.MindVault.Label"
+            android:textColor="@color/on_surface_variant"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/quick_query_chip_group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
+            app:singleLine="true"
+            app:singleSelection="false">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_quick_photos"
+                style="@style/Widget.MindVault.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="photos" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_quick_messages"
+                style="@style/Widget.MindVault.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="messages" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_quick_docs"
+                style="@style/Widget.MindVault.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="documents" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_quick_calendar"
+                style="@style/Widget.MindVault.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="calendar" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_quick_recent"
+                style="@style/Widget.MindVault.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="recent" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_quick_videos"
+                style="@style/Widget.MindVault.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="videos" />
+        </com.google.android.material.chip.ChipGroup>
+
+        <LinearLayout
+            android:id="@+id/search_status_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xs"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ProgressBar
+                android:id="@+id/search_loading_indicator"
+                style="?android:attr/progressBarStyleSmall"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                tools:visibility="visible" />
+
+            <TextView
+                android:id="@+id/search_status_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_sm"
+                android:text="Ready to search."
+                android:textAppearance="@style/TextAppearance.MindVault.Label"
+                android:textColor="@color/on_surface_variant" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="@dimen/spacing_xs">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/save_search_button"
+                style="@style/Widget.MindVault.Button.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Save this search" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/spacing_sm"
+                android:text="Saved"
+                android:textAppearance="@style/TextAppearance.MindVault.BodySecondary" />
+        </LinearLayout>
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/saved_search_chip_group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:singleLine="true"
+            app:singleSelection="false" />
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/result_filter_chip_group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xs"
+            app:singleLine="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_filter_all"
+                style="@style/Widget.MindVault.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="All" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_filter_photos"
+                style="@style/Widget.MindVault.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Photos" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_filter_messages"
+                style="@style/Widget.MindVault.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Messages" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_filter_documents"
+                style="@style/Widget.MindVault.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Documents" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_filter_videos"
+                style="@style/Widget.MindVault.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Videos" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_filter_calendar"
+                style="@style/Widget.MindVault.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Calendar" />
+        </com.google.android.material.chip.ChipGroup>
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/search_results_recycler_view_fragment"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingHorizontal="@dimen/spacing_md"
+            android:paddingBottom="@dimen/spacing_xl" />
+
+        <LinearLayout
+            android:id="@+id/empty_state_view"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:layout_gravity="center"
+            android:visibility="gone"
+            android:padding="@dimen/spacing_xl"
+            tools:visibility="visible">
+
+            <ImageView
+                android:id="@+id/empty_state_icon"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:src="@drawable/ic_search"
+                android:alpha="0.5"
+                android:contentDescription="@null" />
+
+            <TextView
+                android:id="@+id/empty_state_message"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:paddingHorizontal="@dimen/spacing_xl"
+                android:text="No search results yet. Type a query above!"
+                android:textAppearance="@style/TextAppearance.MindVault.BodySecondary"
+                android:gravity="center" />
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

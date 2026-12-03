@@ -1,0 +1,70 @@
+# Built application files
+*.apk
+*.ap_
+*.aab
+
+# Files for the ART/Dalvik VM
+*.dex
+
+# Java class files
+*.class
+
+# Generated files
+bin/
+gen/
+out/
+build/
+**/build/
+
+# Gradle
+.gradle/
+gradle-app.setting
+!gradle-wrapper.jar
+
+# Local config / secrets
+local.properties
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+keystore.properties
+credentials.json
+google-services.json
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/
+*.swp
+
+# Large / downloadable AI packs (keep placeholders in assets)
+dist/
+*.litertlm
+*.gguf
+*.task
+*.onnx
+*.safetensors
+*.tflite
+ai/src/main/assets/*.model
+ai/src/main/assets/vocab.txt
+*.zip
+
+# Optional: exclude heavy ONNX weights if regenerating from docs
+# Uncomment if push fails on file size:
+# **/assets/*.onnx
+
+# Logs / temp
+*.log
+*.tmp
+*.bak
+.kotlin/
